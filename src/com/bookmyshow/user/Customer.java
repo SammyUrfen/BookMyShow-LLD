@@ -1,0 +1,25 @@
+package com.bookmyshow.user;
+
+import com.bookmyshow.model.Booking;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Customer extends User {
+    private final List<Booking> bookingHistory;
+
+    public Customer(String id, String name, String email, String phone) {
+        super(id, name, email, phone);
+        this.bookingHistory = new ArrayList<Booking>();
+    }
+
+    public void addBooking(Booking booking) {
+        bookingHistory.add(booking);
+    }
+
+    public List<Booking> getBookingHistory() {
+        return Collections.unmodifiableList(bookingHistory);
+    }
+}
+
